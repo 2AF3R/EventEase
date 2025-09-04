@@ -1,0 +1,14 @@
+﻿@page "/"
+@using EventEase.Data
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+@inject UserSessionService Session
+
+@if (!Session.IsRegistered)
+{
+    <p>Please register to continue.</p>
+}

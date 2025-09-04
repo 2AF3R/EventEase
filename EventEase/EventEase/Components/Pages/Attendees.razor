@@ -1,0 +1,11 @@
+﻿@page "/attendees"
+@using EventEase.Data
+@inject AttendanceService Attendance
+
+<h3>Registered Attendees</h3>
+<ul>
+    @foreach (var attendee in Attendance.GetAttendees())
+    {
+        <li>@attendee.Name (@attendee.Email)</li>
+    }
+</ul>

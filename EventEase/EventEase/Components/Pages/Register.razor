@@ -1,0 +1,30 @@
+﻿@page "/register"
+@using EventEase.Data
+@inject UserSessionService Session
+@inject AttendanceService Attendance
+@inject NavigationManager Navigation
+
+<EditForm Model="@user" OnValidSubmit="HandleSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Name:</label>
+        <InputText @bind-Value="user.Name" />
+    </div>
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="user.Email" />
+    </div>
+    <button type="submit">Register</button>
+</EditForm>
+
+@code {
+    private RegistrationModel user = new();
+
+    private void HandleSubmit() {
+        Session.CurrentUser = user;
+        Attendance.AddAttendee(user);
+        Navigation.NavigateTo("/attendees");
+    }
+}
